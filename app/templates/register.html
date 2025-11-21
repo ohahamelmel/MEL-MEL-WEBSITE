@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Register - HikeBook{% endblock %}
+
+{% block content %}
+<div class="register-page-container">
+    <div class="register-hero">
+        <div class="register-hero-content">
+            <h1>Join HikeBook</h1>
+            <p>Create your account to start booking amazing hiking adventures</p>
+        </div>
+    </div>
+    
+    <div class="register-main">
+        <div class="register-card">
+            <div class="register-header">
+                <div class="register-logo">
+                    <span class="logo-icon">🏔️</span>
+                </div>
+                <h2>Create Account</h2>
+                <p class="register-subtitle">Join our hiking community</p>
+            </div>
+            
+            {% if message %}
+            <div class="register-notice error">
+                <span class="notice-icon">⚠️</span>
+                {{ message }}
+            </div>
+            {% endif %}
+            
+            <form class="register-form" method="POST">
+                <div class="form-section">
+                    <h3>Account Information</h3>
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <span class="field-icon">👤</span>
+                        <input type="text" id="username" name="username" required placeholder="Choose a username" value="{{ form_data.username }}">
+                    </div>
+                    
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <span class="field-icon">📧</span>
+                        <input type="email" id="email" name="email" required placeholder="your@email.com" value="{{ form_data.email }}">
+                    </div>
+                    
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <span class="field-icon">🔒</span>
+                        <input type="password" id="password" name="password" required placeholder="Create a password">
+                        <div class="password-requirements">
+                            <p class="requirements-title">Password must contain:</p>
+                            <ul class="requirements-list">
+                                <li>At least 8 characters</li>
+                                <li>One uppercase letter</li>
+                                <li>One lowercase letter</li>
+                                <li>One number</li>
+                                <li>One special character</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="field">
+                        <label for="confirm_password">Confirm Password</label>
+                        <span class="field-icon">🔒</span>
+                        <input type="password" id="confirm_password" name="confirm_password" required placeholder="Confirm your password">
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-primary" type="submit">
+                        <span class="btn-icon">✓</span>
+                        <span class="btn-text">Create Account</span>
+                    </button>
+                </div>
+            </form>
+            
+            <div class="register-footer">
+                <div class="divider">
+                    <span>Already have an account?</span>
+                </div>
+                <p class="login-prompt">
+                    <a href="{{ url_for('login') }}" class="login-link">Sign in here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

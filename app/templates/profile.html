@@ -1,0 +1,43 @@
+ {% extends 'base.html' %}
+{% block title %}Your Profile - HikeBook Cebu{% endblock %}
+{% block content %}
+<section class="profile">
+  <div class="profile-header">
+    <div class="profile-title">
+      <h1>Your Bookings</h1>
+      <p>Signed in as <strong>{{ user_email }}</strong></p>
+    </div>
+    <div class="profile-actions">
+      <a class="btn secondary" href="{{ url_for('book') }}">New booking</a>
+      <a class="btn" href="{{ url_for('hikes') }}">Browse hikes</a>
+      <a class="btn secondary" href="{{ url_for('change_password') }}">Change Password</a>
+    </div>
+  </div>
+
+  {% if bookings %}
+    <div class="grid">
+      {% for b in bookings %}
+      <div class="hike-card booking-card">
+        <div class="hike-info">
+          <div class="booking-header">
+            <h3>{{ b.hike_name }}</h3>
+            <span class="badge">Confirmed</span>
+          </div>
+          <div class="meta">Date: {{ b.date }} • Guests: {{ b.guests }}</div>
+          <div class="price">PHP {{ b.total_price }}</div>
+          <div class="booking-actions">
+            <a class="btn small secondary" href="{{ url_for('book') }}">Book again</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="notice">
+      No bookings yet. <a href="{{ url_for('book') }}">Book your first hike</a>.
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+

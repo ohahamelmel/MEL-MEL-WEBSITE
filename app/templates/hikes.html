@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Hikes - HikeBook Cebu{% endblock %}
+{% block content %}
+<h1>Hikes</h1>
+<div class="grid">
+  {% for h in hikes %}
+  <article class="hike-card">
+    <img src="{{ h.image_url }}" alt="{{ h.name }}" />
+    <div class="hike-info">
+      <h3>{{ h.name }}</h3>
+      <p class="meta">{{ h.location }} • {{ h.difficulty }} • {{ h.durationMin }}–{{ h.durationMax }} hrs</p>
+      <p class="price">PHP {{ h.price }}</p>
+      <p>{{ h.description }}</p>
+      <a class="btn small" href="{{ url_for('book', hike=h.slug) }}">Book this hike</a>
+    </div>
+  </article>
+  {% endfor %}
+  {% if not hikes %}
+    <p>No hikes available yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
+
+

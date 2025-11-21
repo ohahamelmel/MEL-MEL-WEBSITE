@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Home - HikeBook Cebu{% endblock %}
+{% block content %}
+<section class="hero-cover">
+  <div class="hero-overlay"></div>
+  <img class="hero-bg" src="{{ url_for('static', filename='images/mountain.jpg') }}" alt="Cebu mountains background" />
+  <div class="hero-content">
+    <h1><span>AMAZING</span><br/>MOUNTAIN TO<br/><span class="accent">EXPLORE</span></h1>
+    <p>Discover breathtaking peaks, friendly trails, and expert-guided adventures across Cebu. Choose your route, pick a date, and start exploring today.</p>
+    <a class="btn hero-cta" href="{{ url_for('book') }}">Join Us Now</a>
+  </div>
+</section>
+
+<section class="feature-cards">
+  <div class="grid">
+    <div class="card">
+      <h3>Curated Trails</h3>
+      <p>We list the most iconic and scenic hikes around Cebu.</p>
+    </div>
+    <div class="card">
+      <h3>Experienced Guides</h3>
+      <p>Trusted locals to keep your trek safe and memorable.</p>
+    </div>
+    <div class="card">
+      <h3>Flexible Booking</h3>
+      <p>Pick dates, group size, and pay on site for many trips.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+

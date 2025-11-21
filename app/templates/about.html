@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}About - HikeBook Cebu{% endblock %}
+{% block content %}
+<section class="about-hero">
+  <div class="hero-content">
+    <h1>Discover Cebu's Hidden Treasures</h1>
+    <p>Your gateway to unforgettable mountain adventures across the Queen City of the South</p>
+  </div>
+</section>
+
+<section class="about-story">
+  <div class="container">
+    <div class="story-content">
+      <div class="story-text">
+        <h2>Our Story</h2>
+        <p>Born from a passion for Cebu's majestic mountains, HikeBook Cebu connects adventurers with the island's most breathtaking trails. We believe every peak tells a story, and every hiker deserves a safe, memorable journey.</p>
+        <p>From the rolling hills of Osmeña Peak to the challenging trails of Mount Lanaya, we've carefully curated experiences that showcase Cebu's natural beauty while promoting responsible hiking practices.</p>
+      </div>
+      <div class="story-image">
+        <img src="{{ url_for('static', filename='images/mountain.jpg') }}" alt="Cebu mountain landscape" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values-section">
+  <div class="container">
+    <h2 class="section-title">Why Choose HikeBook Cebu?</h2>
+    <div class="values-grid">
+      <div class="value-item">
+        <div class="value-icon">🏔️</div>
+        <h3>Expert Local Guides</h3>
+        <p>Our certified guides know every trail, weather pattern, and safety protocol to ensure your adventure is both thrilling and secure.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🗺️</div>
+        <h3>Curated Experiences</h3>
+        <p>Each hike is carefully selected for its unique beauty, difficulty level, and cultural significance to Cebu's heritage.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🌱</div>
+        <h3>Eco-Conscious</h3>
+        <p>We promote Leave No Trace principles and support local communities through sustainable tourism practices.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">📱</div>
+        <h3>Easy Booking</h3>
+        <p>Simple online booking with instant confirmation, flexible scheduling, and transparent pricing for all our adventures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mission-section">
+  <div class="container">
+    <div class="mission-content">
+      <h2>Our Mission</h2>
+      <p>To make Cebu's natural wonders accessible to everyone while preserving their beauty for future generations. We're committed to responsible hiking, community support, and creating memories that last a lifetime.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+

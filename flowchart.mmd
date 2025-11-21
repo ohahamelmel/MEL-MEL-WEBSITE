@@ -1,0 +1,103 @@
+flowchart TD
+    Start([Program Launch]) --> MainMenu[Display Main Menu:<br/>1. Login<br/>2. Register<br/>3. Exit]
+    MainMenu --> InputChoice{Input Choice<br/>Validation: Must be int, 1-3}
+    
+    InputChoice -->|1 - Login| LoginProcess[Login Process]
+    InputChoice -->|2 - Register| RegProcess[Registration Process]
+    InputChoice -->|3 - Exit| End([End: Close Scanner, Exit Program])
+    InputChoice -->|Invalid| ErrorChoice[Error: Invalid choice] --> MainMenu
+    
+    LoginProcess --> EmailPrompt[Prompt: Enter Email]
+    EmailPrompt --> EmailValidate{Email Validation}
+    EmailValidate -->|Empty| EmailEmpty[Error: Email cannot be empty] --> EmailPrompt
+    EmailValidate -->|Invalid Format| EmailFormat[Error: Invalid email format<br/>Regex: ^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.<br/>[A-Z]{2,6}$] --> EmailPrompt
+    EmailValidate -->|Valid| PassPrompt[Prompt: Enter Password]
+    PassPrompt --> PassValidate{Password Validation}
+    PassValidate -->|Empty| PassEmpty[Error: Password cannot be empty] --> PassPrompt
+    PassValidate -->|Valid| QueryUser[(Query DB:<br/>SELECT u_id, u_type, u_status, u_pass<br/>FROM table_user<br/>WHERE u_email = ?)]
+    QueryUser --> UserFound{User Found?}
+    UserFound -->|No| CredError1[Error: INVALID CREDENTIALS<br/>Email not found] --> MainMenu
+    UserFound -->|Yes| HashPass[Hash Input Password<br/>Compare with Stored Hash]
+    HashPass --> PassMatch{Password Match?}
+    PassMatch -->|No| CredError2[Error: INVALID CREDENTIALS<br/>Incorrect password] --> MainMenu
+    PassMatch -->|Yes| CheckStatus{Status == Pending?}
+    CheckStatus -->|Yes| PendingError[Error: Account is Pending,<br/>Contact Admin] --> MainMenu
+    CheckStatus -->|No| LoginSuccess[Success: LOGIN SUCCESS!<br/>Welcome [Type]]
+    LoginSuccess --> DashboardType{User Type?}
+    DashboardType -->|Admin| AdminDash[Admin Dashboard]
+    DashboardType -->|Guide| GuideDash[Guide Dashboard]
+    DashboardType -->|Customer| CustomerDash[Customer Dashboard]
+    
+    RegProcess --> NamePrompt[Prompt: Enter User Name]
+    NamePrompt --> NameValidate{Name Validation}
+    NameValidate -->|Empty| NameEmpty[Error: User name cannot be empty] --> NamePrompt
+    NameValidate -->|Valid| ContactPrompt[Prompt: Enter Contact]
+    ContactPrompt --> ContactValidate{Contact Validation}
+    ContactValidate -->|Empty| ContactEmpty[Error: Contact cannot be empty] --> ContactPrompt
+    ContactValidate -->|Not Digits| ContactDigits[Error: Must contain only digits] --> ContactPrompt
+    ContactValidate -->|Valid| RegEmailPrompt[Prompt: Enter Email]
+    RegEmailPrompt --> RegEmailValidate{Email Validation}
+    RegEmailValidate -->|Empty| RegEmailEmpty[Error: Email cannot be empty] --> RegEmailPrompt
+    RegEmailValidate -->|Invalid Format| RegEmailFormat[Error: Invalid email format] --> RegEmailPrompt
+    RegEmailValidate -->|Valid| CheckEmail[(Check Uniqueness:<br/>SELECT * FROM table_user<br/>WHERE u_email = ?)]
+    CheckEmail --> EmailExists{Email Exists?}
+    EmailExists -->|Yes| EmailExistsError[Error: Email already exists] --> RegEmailPrompt
+    EmailExists -->|No| TypePrompt[Prompt: Enter User Type<br/>1-Admin, 2-Guide, 3-Customer]
+    TypePrompt --> TypeValidate{Type Validation<br/>Must be Int 1-3}
+    TypeValidate -->|Invalid| TypeError[Error: Invalid type] --> MainMenu
+    TypeValidate -->|Valid| MapType[Map to String:<br/>1=Admin, 2=Guide, 3=Customer]
+    MapType --> RegPassPrompt[Prompt: Enter Password<br/>Min 6 Chars]
+    RegPassPrompt --> RegPassValidate{Password Validation}
+    RegPassValidate -->|Empty| RegPassEmpty[Error: Password cannot be empty] --> RegPassPrompt
+    RegPassValidate -->|Length < 6| RegPassLength[Error: Must be at least 6 chars] --> RegPassPrompt
+    RegPassValidate -->|Valid| HashRegPass[Hash Password<br/>dbConnect.hashPassword]
+    HashRegPass --> InsertUser[(Insert into DB:<br/>INSERT INTO table_user<br/>u_name, u_contact, u_email,<br/>u_type, u_status='Pending', u_pass)]
+    InsertUser --> RegSuccess[Success: Registration successful!<br/>Status: Pending - Await admin approval] --> MainMenu
+    
+    AdminDash --> AdminMenu[Display Menu:<br/>1. Approve Account<br/>2. Manage Treks<br/>3. View Bookings<br/>4. Approve Booking Assign Guide<br/>5. Schedule Trek<br/>6. Log Out]
+    AdminMenu --> AdminChoice{Input Choice<br/>Validation: Must be int, 1-6}
+    AdminChoice -->|1| ApproveAcc[View Users<br/>SELECT FROM table_user<br/>Prompt ID, Validate Int<br/>UPDATE u_status = 'Approved']
+    AdminChoice -->|2| ManageTreks[Sub-Menu:<br/>Add/View/Update/Delete Trek<br/>Validations Price >0<br/>Saves to tables_treks]
+    AdminChoice -->|3| ViewBookings[Query JOIN:<br/>table_bookings, table_user,<br/>tables_treks]
+    AdminChoice -->|4| ApproveBooking[View Bookings<br/>Prompt ID, Validate<br/>Show Guides<br/>UPDATE b_status='Approved'<br/>guide_id=?]
+    AdminChoice -->|5| ScheduleTrek[View Treks<br/>Prompt Details Date YYYY-MM-DD<br/>Capacity 1-15, Validate<br/>Show Guides<br/>INSERT INTO table_schedules]
+    AdminChoice -->|6| AdminLogout[Log Out] --> MainMenu
+    AdminChoice -->|Invalid| AdminError[Error] --> AdminMenu
+    ApproveAcc --> AdminMenu
+    ManageTreks --> AdminMenu
+    ViewBookings --> AdminMenu
+    ApproveBooking --> AdminMenu
+    ScheduleTrek --> AdminMenu
+    
+    CustomerDash --> CustMenu[Display Menu:<br/>1. View Treks<br/>2. Book Trek<br/>3. View My Bookings<br/>4. Cancel Booking<br/>5. Log Out]
+    CustMenu --> CustChoice{Input Choice<br/>Validation: Must be int, 1-5}
+    CustChoice -->|1| ViewTreks[Query SELECT<br/>FROM tables_treks]
+    CustChoice -->|2| BookTrek[View Treks<br/>Prompt Trek ID Validate<br/>Prompt Date YYYY-MM-DD<br/>INSERT INTO table_bookings<br/>u_id, t_id, b_date, 'Pending']
+    CustChoice -->|3| ViewMyBookings[Query JOIN:<br/>table_bookings, tables_treks<br/>WHERE u_id = ?]
+    CustChoice -->|4| CancelBooking[View Bookings<br/>Prompt ID Validate<br/>Belongs to User<br/>Not Cancelled/Completed<br/>UPDATE b_status='Cancelled']
+    CustChoice -->|5| CustLogout[Log Out] --> MainMenu
+    CustChoice -->|Invalid| CustError[Error] --> CustMenu
+    ViewTreks --> CustMenu
+    BookTrek --> CustMenu
+    ViewMyBookings --> CustMenu
+    CancelBooking --> CustMenu
+    
+    GuideDash --> GuideMenu[Display Menu:<br/>1. View Assigned Bookings<br/>2. Update Status<br/>3. View Trek Members<br/>4. Log Out]
+    GuideMenu --> GuideChoice{Input Choice<br/>Validation: Must be int, 1-4}
+    GuideChoice -->|1| ViewAssigned[Query JOIN:<br/>table_bookings, table_user, tables_treks<br/>WHERE guide_id=?<br/>AND b_status NOT IN<br/>'Cancelled','Completed']
+    GuideChoice -->|2| UpdateStatus[View Bookings<br/>Prompt ID Validate<br/>Assigned to Guide<br/>Prompt Status<br/>Confirmed/Completed/Cancelled<br/>UPDATE b_status=?]
+    GuideChoice -->|3| ViewMembers[View Bookings<br/>Prompt ID Validate<br/>Assigned, Approved<br/>Query JOIN Customer Details]
+    GuideChoice -->|4| GuideLogout[Log Out] --> MainMenu
+    GuideChoice -->|Invalid| GuideError[Error] --> GuideMenu
+    ViewAssigned --> GuideMenu
+    UpdateStatus --> GuideMenu
+    ViewMembers --> GuideMenu
+
+    style Start fill:#90EE90
+    style End fill:#FFB6C1
+    style LoginSuccess fill:#87CEEB
+    style RegSuccess fill:#87CEEB
+    style AdminDash fill:#FFD700
+    style CustomerDash fill:#98FB98
+    style GuideDash fill:#FFA500
+

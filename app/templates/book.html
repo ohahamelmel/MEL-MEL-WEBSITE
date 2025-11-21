@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block title %}Book a Hike - HikeBook Cebu{% endblock %}
+{% block content %}
+<div class="book-page-container">
+  <div class="book-hero">
+    <div class="book-hero-content">
+      <h1>Book Your Adventure</h1>
+      <p>Choose from our amazing hiking trails and create unforgettable memories in Cebu's beautiful mountains.</p>
+    </div>
+  </div>
+
+  <div class="booking-layout">
+    <div class="booking-main">
+      {% if message %}
+        <div class="booking-notice notice {{ status }}">
+          <span class="notice-icon">{% if status == 'success' %}✅{% else %}⚠️{% endif %}</span>
+          {{ message }}
+        </div>
+      {% endif %}
+
+      <div class="booking-form-container">
+        <h2>Booking Details</h2>
+        <form class="booking-form" method="post">
+          <div class="form-section">
+            <h3>Select Your Hike</h3>
+            <div class="field">
+              <label for="hike_slug">
+                <span class="field-icon">🏔️</span>
+                Choose a Trail
+              </label>
+              <select id="hike_slug" name="hike_slug" required>
+                <option value="">-- Select your adventure --</option>
+                {% for h in hikes %}
+                  <option value="{{ h.slug }}" {% if form_data.hike_slug == h.slug %}selected{% endif %}>
+                    {{ h.name }} — PHP {{ h.price }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Your Information</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">
+                  <span class="field-icon">👤</span>
+                  Full Name
+                </label>
+                <input id="name" name="name" type="text" placeholder="Enter your full name" value="{{ form_data.name }}" required />
+              </div>
+              <div class="field">
+                <label for="email">
+                  <span class="field-icon">📧</span>
+                  Email Address
+                </label>
+                <input id="email" name="email" type="email" placeholder="your.email@example.com" value="{{ form_data.email }}" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Trip Details</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="date">
+                  <span class="field-icon">📅</span>
+                  Preferred Date
+                </label>
+                <input id="date" name="date" type="date" value="{{ form_data.date }}" required />
+              </div>
+              <div class="field">
+                <label for="guests">
+                  <span class="field-icon">👥</span>
+                  Number of Guests
+                </label>
+                <input id="guests" name="guests" type="number" min="1" max="20" value="{{ form_data.guests }}" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">
+              <span class="btn-icon">🚀</span>
+              <span class="btn-text">Confirm Booking</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <aside class="booking-summary">
+      <div class="summary-card">
+        <div class="summary-header">
+          <h3>Booking Summary</h3>
+          <span class="summary-icon">📋</span>
+        </div>
+        
+        {% if selected_hike %}
+          <div class="selected-hike">
+            <div class="hike-image">
+              <img src="{{ selected_hike.image_url }}" alt="{{ selected_hike.name }}" />
+            </div>
+            <div class="hike-details">
+              <h4>{{ selected_hike.name }}</h4>
+              <div class="price-info">
+                <span class="price-label">Price per guest:</span>
+                <span class="price-amount">PHP {{ selected_hike.price }}</span>
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <div class="no-selection">
+            <div class="no-selection-icon">🏔️</div>
+            <p>Select a hike to see details and pricing here.</p>
+          </div>
+        {% endif %}
+        
+        <div class="summary-footer">
+          <p class="summary-note">
+            <span class="note-icon">💡</span>
+            Total will be calculated after you select guests.
+          </p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+

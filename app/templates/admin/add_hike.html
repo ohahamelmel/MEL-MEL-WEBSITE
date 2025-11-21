@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Hike - HikeBook{% endblock %}
+
+{% block content %}
+<div class="admin-page-container">
+    <div class="admin-header">
+        <div class="admin-nav">
+            <h1>Add New Hike</h1>
+            <div class="admin-nav-links">
+                <a href="{{ url_for('admin_dashboard') }}" class="nav-link">Bookings</a>
+                <a href="{{ url_for('admin_hikes') }}" class="nav-link">Manage Hikes</a>
+                <a href="{{ url_for('index') }}" class="nav-link">Back to Site</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="admin-content">
+        <div class="add-hike-section">
+            <div class="form-container">
+                <h2>Hike Information</h2>
+                
+                <form method="POST" class="hike-form">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="slug">Slug (URL identifier)</label>
+                            <input type="text" id="slug" name="slug" required placeholder="e.g., mt-awesome">
+                        </div>
+                        
+                        <div class="field">
+                            <label for="name">Hike Name</label>
+                            <input type="text" id="name" name="name" required placeholder="e.g., Mt. Awesome">
+                        </div>
+                        
+                        <div class="field">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" required placeholder="e.g., Cebu City">
+                        </div>
+                        
+                        <div class="field">
+                            <label for="difficulty">Difficulty</label>
+                            <select id="difficulty" name="difficulty" required>
+                                <option value="">Select Difficulty</option>
+                                <option value="Easy">Easy</option>
+                                <option value="Easy to Moderate">Easy to Moderate</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="Challenging">Challenging</option>
+                            </select>
+                        </div>
+                        
+                        <div class="field">
+                            <label for="duration_min">Min Duration (hours)</label>
+                            <input type="number" id="duration_min" name="duration_min" required min="1" placeholder="1">
+                        </div>
+                        
+                        <div class="field">
+                            <label for="duration_max">Max Duration (hours)</label>
+                            <input type="number" id="duration_max" name="duration_max" required min="1" placeholder="3">
+                        </div>
+                        
+                        <div class="field">
+                            <label for="price">Price (PHP)</label>
+                            <input type="number" id="price" name="price" required min="0" placeholder="500">
+                        </div>
+                        
+                        <div class="field">
+                            <label for="image_url">Image URL</label>
+                            <input type="url" id="image_url" name="image_url" required placeholder="/static/images/hike.jpg">
+                        </div>
+                    </div>
+                    
+                    <div class="field full-width">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" required rows="4" placeholder="Describe the hike, what makes it special, what hikers can expect..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <a href="{{ url_for('admin_hikes') }}" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-icon">+</span>
+                            Add Hike
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

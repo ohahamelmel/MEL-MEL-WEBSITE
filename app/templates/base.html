@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}HikeBook Cebu{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=2" />
+    <!-- Flatpickr for cross-browser date picker -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body class="{% if active_page=='index' %}home{% elif active_page=='login' %}auth-bg{% elif active_page=='book' %}book-bg{% elif active_page=='profile' %}profile-bg{% elif active_page=='hikes' %}hikes-bg{% elif active_page=='about' %}about-bg{% elif active_page=='register' %}hikes-bg{% elif active_page=='admin' %}admin-bg{% endif %}">
+    <header class="site-header">
+        <div class="container nav">
+            <div class="logo"><a href="{{ url_for('index') }}">HikeBook Cebu</a></div>
+            <nav>
+                <a href="{{ url_for('index') }}" class="{{ 'active' if active_page=='index' else '' }}">Home</a>
+                <a href="{{ url_for('hikes') }}" class="{{ 'active' if active_page=='hikes' else '' }}">Hikes</a>
+                <a href="{{ url_for('book') }}" class="{{ 'active' if active_page=='book' else '' }}">Book</a>
+                <a href="{{ url_for('about') }}" class="{{ 'active' if active_page=='about' else '' }}">About</a>
+                {% if user_authenticated %}
+                    <a href="{{ url_for('profile') }}" class="{{ 'active' if active_page=='profile' else '' }}">Profile</a>
+                    {% if user_role == 'admin' %}
+                        <a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if active_page=='admin' else '' }}">Admin</a>
+                    {% endif %}
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="{{ 'active' if active_page=='login' else '' }}">Login</a>
+                    <a href="{{ url_for('register') }}" class="{{ 'active' if active_page=='register' else '' }}">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="container flashes">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; {{ 2025 }} HikeBook Cebu. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        // Initialize a visible calendar for any <input type="date"> elements
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.flatpickr) {
+                flatpickr("input[type='date']", {
+                    dateFormat: "Y-m-d",
+                    allowInput: true,
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
+
